@@ -59,7 +59,12 @@ public class OrderService {
             Order savedOrder = orderRepository.save(order);
             return mapToResponse(savedOrder);
         } else {
-            throw new IllegalArgumentException("Product is not in stock, please try again later");
+            List<String> outOfStock = result == null ? List.of() : result.stream()
+                    .filter(r -> !r.isInStock())
+                    .map(InventoryResponse::getSkuCode)
+                    .toList();
+            // empty/partial inventory reply can't say which SKUs are short, so report all
+            throw new InsufficientStockException(outOfStock.isEmpty() ? skuCodes : outOfStock);
         }
     }
 
@@ -96,7 +101,7 @@ public class OrderService {
     @Transactional
     public void confirmOrder(String orderNumber) {
         Order order = orderRepository.findByOrderNumber(orderNumber)
-                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Order", "orderNumber", orderNumber));
 
         order.setStatus(OrderStatus.CONFIRMED);
         orderRepository.save(order);
@@ -111,7 +116,7 @@ public class OrderService {
     @Transactional
     public void rejectOrder(String orderNumber, String reason) {
         Order order = orderRepository.findByOrderNumber(orderNumber)
-                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderNumber));
+                .orElseThrow(() -> new ResourceNotFoundException("Order", "orderNumber", orderNumber));
 
         order.setStatus(OrderStatus.REJECTED);
         order.setFailureReason(reason);

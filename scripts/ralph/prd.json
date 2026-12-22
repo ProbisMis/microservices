@@ -30,7 +30,7 @@
       "title": "Create ResourceNotFoundException",
       "description": "Create exception for 404 - Resource not found. Extends BaseException with constructor taking resourceName, fieldName, and fieldValue. Message format: '{resourceName} not found with {fieldName}: {fieldValue}'",
       "files": ["exceptions-common/src/main/java/com/demo/programming/exceptions/ResourceNotFoundException.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-004",
@@ -38,7 +38,7 @@
       "title": "Create DuplicateResourceException",
       "description": "Create exception for 409 - Resource already exists. Extends BaseException with constructor taking resourceName, fieldName, and fieldValue. Message format: '{resourceName} already exists with {fieldName}: {fieldValue}'",
       "files": ["exceptions-common/src/main/java/com/demo/programming/exceptions/DuplicateResourceException.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-005",
@@ -46,7 +46,7 @@
       "title": "Create InsufficientStockException",
       "description": "Create exception for 409 - Stock shortage. Extends BaseException with constructor taking List<String> skuCodes. Message format: 'Insufficient stock for products: {skuCodes}'",
       "files": ["exceptions-common/src/main/java/com/demo/programming/exceptions/InsufficientStockException.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-006",
@@ -54,7 +54,7 @@
       "title": "Create ErrorResponse record",
       "description": "Create Java record for standard error response with fields: timestamp (Instant), status (int), error (String), message (String), path (String)",
       "files": ["exceptions-common/src/main/java/com/demo/programming/exceptions/dto/ErrorResponse.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-007",
@@ -62,7 +62,7 @@
       "title": "Add exceptions-common module to parent pom.xml",
       "description": "Add exceptions-common to the modules list in the parent pom.xml",
       "files": ["pom.xml"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-008",
@@ -70,7 +70,7 @@
       "title": "Add exceptions-common dependency to product-service",
       "description": "Add exceptions-common dependency to product-service pom.xml",
       "files": ["product-service/pom.xml"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-009",
@@ -78,7 +78,7 @@
       "title": "Create GlobalExceptionHandler for product-service",
       "description": "Create @RestControllerAdvice class handling: ResourceNotFoundException (404), MethodArgumentNotValidException (400), Exception (500). Return ErrorResponse with proper status codes and messages.",
       "files": ["product-service/src/main/java/com/demo/programming/product_service/exception/GlobalExceptionHandler.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-010",
@@ -86,7 +86,7 @@
       "title": "Refactor ProductService to use custom exceptions",
       "description": "Replace IllegalArgumentException('Product not found with id: ' + id) with ResourceNotFoundException('Product', 'id', id)",
       "files": ["product-service/src/main/java/com/demo/programming/product_service/service/ProductService.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-011",
@@ -94,7 +94,7 @@
       "title": "Add exceptions-common dependency to inventory-service",
       "description": "Add exceptions-common dependency to inventory-service pom.xml",
       "files": ["inventory-service/pom.xml"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-012",
@@ -102,7 +102,7 @@
       "title": "Create GlobalExceptionHandler for inventory-service",
       "description": "Create @RestControllerAdvice class handling: ResourceNotFoundException (404), DuplicateResourceException (409), MethodArgumentNotValidException (400), Exception (500). Return ErrorResponse with proper status codes and messages.",
       "files": ["inventory-service/src/main/java/com/demo/programming/inventory_service/exception/GlobalExceptionHandler.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-013",
@@ -110,7 +110,7 @@
       "title": "Refactor InventoryService to use custom exceptions",
       "description": "Replace IllegalArgumentException('Inventory not found with skuCode: ' + skuCode) with ResourceNotFoundException('Inventory', 'skuCode', skuCode). Replace IllegalArgumentException('Inventory already exists with skuCode: ' + ...) with DuplicateResourceException('Inventory', 'skuCode', skuCode)",
       "files": ["inventory-service/src/main/java/com/demo/programming/inventory_service/service/InventoryService.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-014",
@@ -118,7 +118,7 @@
       "title": "Add exceptions-common dependency to order-service",
       "description": "Add exceptions-common dependency to order-service pom.xml",
       "files": ["order-service/pom.xml"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-015",
@@ -126,7 +126,7 @@
       "title": "Create GlobalExceptionHandler for order-service",
       "description": "Create @RestControllerAdvice class handling: ResourceNotFoundException (404), InsufficientStockException (409), FeignException (propagate status), MethodArgumentNotValidException (400), Exception (500). Return ErrorResponse with proper status codes and messages.",
       "files": ["order-service/src/main/java/com/demo/programming/order_service/exception/GlobalExceptionHandler.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-016",
@@ -134,7 +134,7 @@
       "title": "Refactor OrderService to use custom exceptions",
       "description": "Replace IllegalArgumentException('Product is not in stock, please try again later') with InsufficientStockException(skuCodes). Replace IllegalArgumentException('Order not found with orderNumber: ' + orderNumber) with ResourceNotFoundException('Order', 'orderNumber', orderNumber)",
       "files": ["order-service/src/main/java/com/demo/programming/order_service/service/OrderService.java"],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US-017",
@@ -142,7 +142,7 @@
       "title": "End-to-end verification of exception handling",
       "description": "Verify: 404 for invalid product ID, 409 for duplicate inventory, 409 for insufficient stock. Build with 'mvn clean package -DskipTests' and test with Docker.",
       "files": [],
-      "passes": false
+      "passes": true
     }
   ],
   "verification": {
