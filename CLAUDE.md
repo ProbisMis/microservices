@@ -43,6 +43,7 @@ docker compose down -v  # Clean slate
 
 # Test
 mvn test -pl <service>
+bash scripts/gateway-test.sh  # Gateway + Keycloak end-to-end (stack must be up)
 ```
 
 ## API (via Gateway :9000)

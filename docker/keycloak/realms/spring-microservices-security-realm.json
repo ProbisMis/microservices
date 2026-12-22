@@ -1,0 +1,18 @@
+{
+  "realm": "spring-microservices-security-realm",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "spring-cloud-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "local-dev-only-spring-cloud-client-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false
+    }
+  ]
+}

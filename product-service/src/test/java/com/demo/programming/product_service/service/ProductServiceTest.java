@@ -1,5 +1,6 @@
 package com.demo.programming.product_service.service;
 
+import com.demo.programming.exceptions.ResourceNotFoundException;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -272,7 +273,7 @@ class ProductServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> productService.getProductById("non-existent-id"))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Product not found with id: non-existent-id");
         }
     }
@@ -319,7 +320,7 @@ class ProductServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> productService.updateProduct("non-existent-id", productRequest))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Product not found with id: non-existent-id");
 
             verify(productRepository, never()).save(any(Product.class));
@@ -352,7 +353,7 @@ class ProductServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> productService.deleteProduct("non-existent-id"))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Product not found with id: non-existent-id");
 
             verify(productRepository, never()).deleteById(anyString());

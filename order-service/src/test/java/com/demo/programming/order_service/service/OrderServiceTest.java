@@ -203,7 +203,7 @@ class OrderServiceTest {
             // When & Then
             assertThatThrownBy(() -> orderService.placeOrder(orderRequest))
                     .isInstanceOf(InsufficientStockException.class)
-                    .hasMessageContaining("Insufficient stock for SKU codes");
+                    .hasMessage("Insufficient stock for SKU codes: [SKU-002]");
 
             verify(orderRepository, never()).save(any(Order.class));
         }

@@ -1,5 +1,7 @@
 package com.demo.programming.inventory_service.service;
 
+import com.demo.programming.exceptions.DuplicateResourceException;
+import com.demo.programming.exceptions.ResourceNotFoundException;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -422,7 +424,7 @@ class InventoryServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> inventoryService.getInventoryBySkuCode("NON-EXISTENT"))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Inventory not found with skuCode: NON-EXISTENT");
         }
     }
@@ -470,7 +472,7 @@ class InventoryServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> inventoryService.addInventory(request))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(DuplicateResourceException.class)
                     .hasMessage("Inventory already exists with skuCode: SKU-IN-STOCK");
 
             verify(inventoryRepository, never()).save(any(Inventory.class));
@@ -528,7 +530,7 @@ class InventoryServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> inventoryService.updateStock("NON-EXISTENT", 100))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Inventory not found with skuCode: NON-EXISTENT");
 
             verify(inventoryRepository, never()).save(any(Inventory.class));
@@ -577,7 +579,7 @@ class InventoryServiceTest {
 
             // When & Then
             assertThatThrownBy(() -> inventoryService.deleteInventory("NON-EXISTENT"))
-                    .isInstanceOf(IllegalArgumentException.class)
+                    .isInstanceOf(ResourceNotFoundException.class)
                     .hasMessage("Inventory not found with skuCode: NON-EXISTENT");
 
             verify(inventoryRepository, never()).delete(any(Inventory.class));

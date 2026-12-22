@@ -39,13 +39,15 @@ All `/api/**` endpoints require authentication via Keycloak.
 
 **Keycloak Token Endpoint:** `http://localhost:8181/realms/spring-microservices-security-realm/protocol/openid-connect/token`
 
+**Full gateway test run:** `bash scripts/gateway-test.sh` (gets a token, checks every route, cleans up, exits non-zero on failure). The secret below is local-dev only, from `docker/keycloak/realms/`.
+
 ```bash
 # Get access token
 TOKEN=$(curl -s -X POST http://localhost:8181/realms/spring-microservices-security-realm/protocol/openid-connect/token \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=client_credentials" \
   -d "client_id=spring-cloud-client" \
-  -d "client_secret=<client-secret>" | jq -r '.access_token')
+  -d "client_secret=local-dev-only-spring-cloud-client-secret" | jq -r '.access_token')
 ```
 
 ## API Endpoints & Formats
