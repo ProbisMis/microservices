@@ -80,6 +80,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(
             Exception ex, HttpServletRequest request) {
+        // Spring MVC exceptions (unknown path, missing param, wrong method...) carry their own 4xx status
+        if (ex instanceof org.springframework.web.ErrorResponse springError) {
+            int status = springError.getStatusCode().value();
+            log.warn("Request error {}: {}", status, ex.getMessage());
+            return ResponseEntity.status(status).body(ErrorResponse.of(
+                    status, "REQUEST_ERROR", ex.getMessage(), request.getRequestURI()));
+        }
         log.error("Unexpected error occurred", ex);
         ErrorResponse errorResponse = ErrorResponse.of(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),

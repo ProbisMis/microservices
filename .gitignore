@@ -46,3 +46,4 @@ volume-data
 
 ### MCP Configuration ###
 .mcp.json
+graphify-out/
