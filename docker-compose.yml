@@ -143,6 +143,7 @@ services:
       MONGODB_HOST: mongodb
       EUREKA_HOST: discovery-service
       EUREKA_HOSTNAME: product-service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     depends_on:
       mongodb:
         condition: service_started
@@ -165,6 +166,7 @@ services:
       MYSQL_HOST: mysqldb
       EUREKA_HOST: discovery-service
       EUREKA_HOSTNAME: inventory-service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     depends_on:
       mysqldb:
         condition: service_healthy
@@ -187,6 +189,7 @@ services:
       MYSQL_HOST: mysqldb
       EUREKA_HOST: discovery-service
       EUREKA_HOSTNAME: order-service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     depends_on:
       mysqldb:
         condition: service_healthy

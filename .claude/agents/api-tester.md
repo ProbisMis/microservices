@@ -95,7 +95,7 @@ curl http://localhost:9000/api/order \
 
 **Check Inventory:**
 ```bash
-curl "http://localhost:9000/api/inventory?skuCode=TEST-001" \
+curl "http://localhost:9000/api/inventory?sku-code=TEST-001" \
   -H "Authorization: Bearer $TOKEN"
 ```
 

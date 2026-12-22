@@ -49,7 +49,7 @@ mvn test -pl <service>
 ```
 Products:   POST/GET /api/product
 Orders:     POST/GET /api/order
-Inventory:  GET /api/inventory?skuCode=X
+Inventory:  GET /api/inventory?sku-code=X
 ```
 
 ## Infrastructure
